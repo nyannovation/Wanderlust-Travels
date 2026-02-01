@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Trip | Wanderlust Travels</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-plane-departure"></i> Wanderlust
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="booking.html" class="active">Book Now</a></li>
+                <li><a href="login.html" class="btn-login">Admin Login</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Book Your Adventure</h1>
+            <p>Start your journey with us today</p>
+        </div>
+    </section>
+
+    <section class="booking-section section">
+        <div class="container">
+            <div class="booking-wrapper">
+                <div class="booking-info">
+                    <h2>Why Book With Us?</h2>
+                    <ul class="benefits-list">
+                        <li><i class="fas fa-check-circle"></i> Instant Confirmation</li>
+                        <li><i class="fas fa-check-circle"></i> No Hidden Fees</li>
+                        <li><i class="fas fa-check-circle"></i> 24/7 Customer Support</li>
+                        <li><i class="fas fa-check-circle"></i> Flexible Cancellation Policy</li>
+                    </ul>
+                    <div class="support-card">
+                        <h3>Need Help?</h3>
+                        <p>Call our support team at +1 (555) 123-4567</p>
+                    </div>
+                </div>
+                <div class="booking-form-container">
+                    <form id="bookingForm" class="styled-form">
+                        <h3>Trip Details</h3>
+                        
+                        <div class="form-group">
+                            <label for="destination">Destination</label>
+                            <select id="destination" name="destination" required>
+                                <option value="" disabled selected>Select a destination...</option>
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Travel Date</label>
+                                <input type="date" id="date" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="guests">Number of Guests</label>
+                                <input type="number" id="guests" name="guests" min="1" max="20" value="2" required>
+                            </div>
+                        </div>
+
+                        <h3>Personal Details</h3>
+                        <div class="form-group">
+                            <label for="traveler_name">Full Name</label>
+                            <input type="text" id="traveler_name" name="traveler_name" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Wanderlust</h3>
+                <p>Making the world accessible, one trip at a time.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="destinations.html">Destinations</a>
+                <a href="booking.html">Bookings</a>
+                <a href="login.html">Admin</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p>hello@wanderlust.com</p>
+                <p>+1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Wanderlust Travels. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

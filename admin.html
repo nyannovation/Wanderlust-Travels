@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Wanderlust Travels</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-departure"></i> Wanderlust
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" onclick="showTab('overview')"><i class="fas fa-tachometer-alt"></i> Overview</a></li>
+                <li><a href="#" onclick="showTab('bookings')"><i class="fas fa-ticket-alt"></i> Bookings</a></li>
+                <li><a href="#" onclick="showTab('add-destination')"><i class="fas fa-plus-circle"></i> Add Destination</a></li>
+                <li><a href="#" onclick="showTab('profile')"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+                <li><a href="#" class="logout-link" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h2>Admin Dashboard</h2>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <div class="avatar"><i class="fas fa-user"></i></div>
+                </div>
+            </header>
+
+            <!-- Overview Tab -->
+            <div id="overview" class="dashboard-tab active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon color-1"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Users</h3>
+                            <p>1,234</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon color-2"><i class="fas fa-ticket-alt"></i></div>
+                        <div class="stat-info">
+                            <h3>Active Bookings</h3>
+                            <p class="booking-count">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon color-3"><i class="fas fa-globe"></i></div>
+                        <div class="stat-info">
+                            <h3>Destinations</h3>
+                            <p class="destination-count">6</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookings Tab -->
+            <div id="bookings" class="dashboard-tab">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Bookings</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Traveler</th>
+                                    <th>Destination</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Destination Tab -->
+            <div id="add-destination" class="dashboard-tab">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Add New Destination</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="addDestinationForm">
+                            <div class="form-group">
+                                <label for="newTitle">Destination Title</label>
+                                <input type="text" id="newTitle" name="title" required placeholder="e.g. Hidden Paradise in Bali">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="newPrice">Price ($)</label>
+                                    <input type="number" id="newPrice" name="price" required placeholder="999">
+                                </div>
+                                <div class="form-group">
+                                    <label for="newCategory">Category</label>
+                                    <select id="newCategory" name="category">
+                                        <option value="Europe">Europe</option>
+                                        <option value="Asia">Asia</option>
+                                        <option value="Americas">Americas</option>
+                                        <option value="Africa">Africa</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="newImage">Image Filename (simulated)</label>
+                                <select id="newImage" name="image" required>
+                                    <option value="images/bali.jpg">Bali Image</option>
+                                    <option value="images/paris.jpg">Paris Image</option>
+                                    <option value="images/tokyo.jpg">Tokyo Image</option>
+                                    <option value="images/santorini.jpg">Santorini Image</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Destination</button>
+                        </form>
+                    </div>
+                </div>
+
+            <!-- Profile Settings Tab -->
+            <div id="profile" class="dashboard-tab">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Profile Settings</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="updateProfileForm">
+                            <div class="form-group">
+                                <label for="adminName">Full Name</label>
+                                <input type="text" id="adminName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminEmail">Email Address</label>
+                                <input type="email" id="adminEmail" name="email" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </form>
+
+                        <hr style="margin: 30px 0; border: 0; border-top: 1px solid var(--gray);">
+
+                        <h3>Change Password</h3>
+                        <form id="changePasswordForm">
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password" id="currentPassword" name="current_password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" id="newPassword" name="new_password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm New Password</label>
+                                <input type="password" id="confirmPassword" name="confirm_password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Change Password</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
